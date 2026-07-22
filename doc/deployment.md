@@ -14,13 +14,15 @@ deploy/
 │   ├── launch_ntrip.sh           # NTRIPクライアント起動
 │   ├── launch_mavlink.sh         # MAVLinkブリッジ起動
 │   ├── launch_look_ahead.sh      # 経路追従制御起動
-│   └── launch_maestro.sh         # サーボドライバ起動
+│   ├── launch_maestro.sh         # Maestroサーボドライバ起動
+│   └── launch_roboteq.sh         # Roboteqモータードライバ起動
 └── systemd/
     ├── ros2-ublox.service
     ├── ros2-ntrip.service
     ├── ros2-mavlink.service
     ├── ros2-look-ahead.service
-    └── ros2-maestro.service
+    ├── ros2-maestro.service
+    └── ros2-roboteq.service
 ```
 
 ## サービス一覧
@@ -32,6 +34,11 @@ deploy/
 | `ros2-mavlink` | `launch_mavlink.sh` | mavlink_ros2_bridge (QGC連携) |
 | `ros2-look-ahead` | `launch_look_ahead.sh` | look_ahead_control (経路追従制御) |
 | `ros2-maestro` | `launch_maestro.sh` | maestro_driver (サーボ制御) |
+| `ros2-roboteq` | `launch_roboteq.sh` | roboteq_driver (モーター制御) |
+
+MaestroとRoboteqのサービスは両方を常時起動する。各ドライバは同じ
+`/rc_pwm`を購読し、実験時にUSB接続した側だけがハードウェアへ出力する。
+両方の制御経路を同時に物理接続しないこと。
 
 ## 仕組み
 
@@ -90,10 +97,10 @@ sudo bash setup_services.sh
 
 ```bash
 # 起動
-sudo systemctl start ros2-ublox ros2-ntrip ros2-mavlink ros2-look-ahead ros2-maestro
+sudo systemctl start ros2-ublox ros2-ntrip ros2-mavlink ros2-look-ahead ros2-maestro ros2-roboteq
 
 # 停止
-sudo systemctl stop ros2-ublox ros2-ntrip ros2-mavlink ros2-look-ahead ros2-maestro
+sudo systemctl stop ros2-ublox ros2-ntrip ros2-mavlink ros2-look-ahead ros2-maestro ros2-roboteq
 ```
 
 ### 個別サービスの操作
@@ -105,6 +112,10 @@ systemctl status ros2-mavlink
 # ログ表示 (リアルタイム)
 journalctl -u ros2-mavlink -f
 
+# Roboteqドライバ
+systemctl status ros2-roboteq
+journalctl -u ros2-roboteq -f
+
 # 再起動
 sudo systemctl restart ros2-mavlink
 ```
@@ -112,13 +123,14 @@ sudo systemctl restart ros2-mavlink
 ### サービスの無効化
 
 ```bash
-sudo systemctl disable ros2-ublox ros2-ntrip ros2-mavlink ros2-look-ahead ros2-maestro
+sudo systemctl disable ros2-ublox ros2-ntrip ros2-mavlink ros2-look-ahead ros2-maestro ros2-roboteq
 ```
 
 ## 前提条件
 
 - ワークスペースがビルド済みであること (`~/ros2_ws/install/` が存在)
-- ユーザー `kikai` が `dialout` グループに属していること (シリアルデバイスアクセス用)
+- ユーザー `kikai` が `dialout` グループに属していること
+  (u-blox、Maestro、Roboteqのシリアルデバイスアクセス用)
   ```bash
   sudo usermod -aG dialout kikai
   # 反映にはログアウト・ログインが必要

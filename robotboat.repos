@@ -2,7 +2,7 @@ repositories:
   bme_common_msgs:
     type: git
     url: https://github.com/IgarashiBME/bme_common_msgs.git
-    version: main
+    version: feature/ki-cte-integral
   bme_simplerover_gazebo:
     type: git
     url: https://github.com/IgarashiBME/bme_simplerover_gazebo.git
@@ -10,7 +10,7 @@ repositories:
   look_ahead_control:
     type: git
     url: https://github.com/IgarashiBME/look_ahead_control.git
-    version: main
+    version: feature/mission-set-current
   maestro_driver:
     type: git
     url: https://github.com/IgarashiBME/maestro_driver.git
@@ -18,10 +18,14 @@ repositories:
   mavlink_ros2_bridge:
     type: git
     url: https://github.com/IgarashiBME/mavlink_ros2_bridge.git
-    version: main
+    version: feature/ki-cte-integral
   ntrip_client:
     type: git
     url: https://github.com/IgarashiBME/ntrip_client.git
+    version: main
+  roboteq_driver:
+    type: git
+    url: https://github.com/IgarashiBME/roboteq_driver.git
     version: main
   ublox_gnss_driver:
     type: git

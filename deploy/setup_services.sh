@@ -6,7 +6,14 @@ set -euo pipefail
 
 DEPLOY_DIR="$(cd "$(dirname "$0")" && pwd)"
 SYSTEMD_DIR="/etc/systemd/system"
-SERVICES=(ros2-ublox ros2-ntrip ros2-mavlink ros2-look-ahead ros2-maestro)
+SERVICES=(
+    ros2-ublox
+    ros2-ntrip
+    ros2-mavlink
+    ros2-look-ahead
+    ros2-maestro
+    ros2-roboteq
+)
 
 # Must run as root
 if [[ $EUID -ne 0 ]]; then
@@ -42,7 +49,7 @@ if id -nG "$ROVER_USER" | grep -qw dialout; then
     echo "User '$ROVER_USER' is in the dialout group."
 else
     echo "WARNING: User '$ROVER_USER' is NOT in the dialout group."
-    echo "  Serial ports (u-blox, Maestro) will not work."
+    echo "  Serial ports (u-blox, Maestro, Roboteq) will not work."
     echo "  Fix with: sudo usermod -aG dialout $ROVER_USER"
     echo "  Then log out and back in."
 fi
