@@ -1,29 +1,31 @@
+# Boat configuration pinned to verified tags. To update the boat, create a new
+# tag in each repository and change the version fields below.
 repositories:
   bme_common_msgs:
     type: git
     url: https://github.com/IgarashiBME/bme_common_msgs.git
-    version: main
+    version: boat-2026.12
   bme_simplerover_gazebo:
     type: git
     url: https://github.com/IgarashiBME/bme_simplerover_gazebo.git
-    version: main
+    version: boat-2026.12
   look_ahead_control:
     type: git
     url: https://github.com/IgarashiBME/look_ahead_control.git
-    version: main
+    version: boat-2026.12
   maestro_driver:
     type: git
     url: https://github.com/IgarashiBME/maestro_driver.git
-    version: main
+    version: boat-2026.12
   mavlink_ros2_bridge:
     type: git
     url: https://github.com/IgarashiBME/mavlink_ros2_bridge.git
-    version: main
+    version: boat-2026.12
   ntrip_client:
     type: git
     url: https://github.com/IgarashiBME/ntrip_client.git
-    version: main
+    version: boat-2026.12
   ublox_gnss_driver:
     type: git
     url: https://github.com/IgarashiBME/ublox_gnss_driver.git
-    version: main
+    version: boat-2026.12
